@@ -1,0 +1,46 @@
+<section class="hero">
+  <div class="container hero-content animate-fade-in">
+    <h1 class="text-gradient">Experience Cinema Like Never Before</h1>
+    <p>Book your favorite movies in the best theaters around you with just a few clicks.</p>
+    <div class="hero-btns">
+      <a href="#movies" class="btn-primary">Browse Movies</a>
+      <a routerLink="/register" class="btn-outline">Create Account</a>
+    </div>
+  </div>
+</section>
+
+<section id="movies" class="movies-section container">
+  <h2 class="section-title">Now Showing</h2>
+  
+  @if (loading()) {
+    <div class="loader-container">
+      <div class="loader"></div>
+    </div>
+  } @else {
+    @if (movies().length === 0) {
+      <div class="no-movies">
+        <p>No movies available at the moment. Check back later!</p>
+      </div>
+    } @else {
+      <div class="movie-grid">
+        @for (movie of movies(); track movie.id) {
+          <div class="movie-card glass-panel animate-fade-in">
+            <div class="poster-wrapper">
+              <img [src]="getPosterUrl(movie)" [alt]="movie.title">
+              <div class="poster-overlay">
+                <a [routerLink]="['/movie', movie.id]" class="btn-accent">Book Now</a>
+              </div>
+            </div>
+            <div class="movie-info">
+              <h3>{{movie.title}}</h3>
+              <div class="movie-meta">
+                <span><i class="far fa-clock"></i> {{movie.durationMinutes}} mins</span>
+                <span><i class="fas fa-globe"></i> {{movie.language}}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

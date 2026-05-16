@@ -1,0 +1,77 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1000;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  display: flex;
+  align-items: center;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+}
+
+.logo i {
+  color: var(--accent-color);
+  font-size: 1.8rem;
+}
+
+.highlight {
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: white;
+}
+
+.btn-register {
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 2rem !important;
+}
+
+.user-greeting {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--glass-border);
+  padding-right: 1rem;
+}
+
+.btn-logout {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.btn-logout:hover {
+  color: var(--error);
+}

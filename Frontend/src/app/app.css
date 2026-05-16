@@ -1,0 +1,17 @@
+.main-content {
+  min-height: calc(100vh - 160px);
+  padding-top: 80px; /* Space for fixed navbar */
+  padding-bottom: 2rem;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding: 2rem 0;
+  text-align: center;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}

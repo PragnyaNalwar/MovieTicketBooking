@@ -1,0 +1,76 @@
+<div class="container animate-fade-in">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your cinema's movie collection</p>
+  </div>
+
+  <div class="grid-container">
+    <!-- Movie Form Section -->
+    <div class="form-section glass-panel">
+      <h2>{{isEditing() ? 'Edit Movie' : 'Add New Movie'}}</h2>
+      <form (ngSubmit)="saveMovie()" #movieForm="ngForm">
+        <div class="form-group">
+          <label>Movie Title</label>
+          <input type="text" name="title" [(ngModel)]="currentMovie.title" required placeholder="e.g. Inception">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration (mins)</label>
+            <input type="number" name="duration" [(ngModel)]="currentMovie.durationMinutes" required>
+          </div>
+          <div class="form-group">
+            <label>Language</label>
+            <input type="text" name="language" [(ngModel)]="currentMovie.language" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Poster URL</label>
+          <input type="text" name="posterUrl" [(ngModel)]="currentMovie.posterUrl" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" [(ngModel)]="currentMovie.description" rows="4" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-outline" (click)="resetForm()" *ngIf="isEditing()">Cancel</button>
+          <button type="submit" class="btn-primary" [disabled]="!movieForm.valid">
+            {{isEditing() ? 'Update Movie' : 'Create Movie'}}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Movie List Section -->
+    <div class="list-section glass-panel">
+      <h2>Existing Movies</h2>
+      
+      <div *ngIf="loading()" class="loader-container">
+        <div class="loader"></div>
+      </div>
+
+      <div class="movie-list" *ngIf="!loading()">
+        <div class="movie-item" *ngFor="let movie of movies()">
+          <div class="movie-meta">
+            <img [src]="movie.posterUrl || 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=100'" alt="poster">
+            <div>
+              <h3>{{movie.title}}</h3>
+              <span>{{movie.language}} • {{movie.durationMinutes}} mins</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn-edit" (click)="editMovie(movie)"><i class="fas fa-edit"></i></button>
+            <button class="btn-delete" (click)="deleteMovie(movie.id)"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+
+        <div *ngIf="movies().length === 0" class="no-data">
+          No movies found. Add one to get started!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+@if (!loading()) {
+  <div class="container animate-fade-in">
+    <div class="booking-header">
+      <h1>Choose Your Seats</h1>
+      <p>Showtime ID: {{showId()}}</p>
+    </div>
+
+    <div class="seat-map-container glass-panel">
+      <div class="screen">SCREEN</div>
+      
+      <div class="seats-grid">
+        @for (row of getRows(); track row) {
+          <div class="row">
+            <div class="row-label">{{row}}</div>
+            <div class="seats">
+              @for (seat of getSeatsByRow(row); track seat.rowNumber + seat.seatNumber) {
+                <div 
+                  class="seat" 
+                  [ngClass]="{
+                    'available': seat.status === 'Available',
+                    'sold': seat.status === 'Sold',
+                    'selected': isSelected(seat),
+                    'vip': seat.seatType === 'VIP'
+                  }"
+                  (click)="toggleSeat(seat)"
+                  [title]="'Row ' + seat.rowNumber + ' Seat ' + seat.seatNumber + ' (' + seat.seatType + ')'"
+                >
+                  {{seat.seatNumber}}
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><div class="seat available"></div> Available</div>
+        <div class="legend-item"><div class="seat selected"></div> Selected</div>
+        <div class="legend-item"><div class="seat sold"></div> Sold</div>
+        <div class="legend-item"><div class="seat available vip"></div> VIP</div>
+      </div>
+    </div>
+
+    @if (selectedSeats().length > 0) {
+      <div class="booking-summary glass-panel">
+        <div class="summary-details">
+          <h3>Summary</h3>
+          <p>Selected Seats: 
+            @for (s of selectedSeats(); track s.rowNumber + s.seatNumber; let last = $last) {
+              <span>{{s.rowNumber}}{{s.seatNumber}}{{!last ? ', ' : ''}}</span>
+            }
+          </p>
+          <p class="total">Total: ${{totalPrice()}}</p>
+        </div>
+        <button class="btn-accent" (click)="bookNow()" [disabled]="bookingInProgress()">
+          {{bookingInProgress() ? 'Processing...' : 'Confirm Booking'}}
+        </button>
+      </div>
+    }
+  </div>
+}
+
+@if (loading()) {
+  <div class="loader-container">
+    <div class="loader"></div>
+  </div>
+}

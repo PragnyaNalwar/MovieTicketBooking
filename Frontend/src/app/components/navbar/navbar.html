@@ -1,0 +1,23 @@
+<nav class="navbar glass-panel">
+  <div class="container nav-content">
+    <a routerLink="/" class="logo">
+      <i class="fas fa-film"></i>
+      <span>Cine<span class="highlight">Reserve</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      
+      <ng-container *ngIf="!auth.token()">
+        <a routerLink="/login" routerLinkActive="active" class="btn-login">Login</a>
+        <a routerLink="/register" class="btn-register btn-accent">Join Now</a>
+      </ng-container>
+
+      <ng-container *ngIf="auth.token()">
+        <a routerLink="/admin" *ngIf="auth.isAdmin()" routerLinkActive="active">Admin</a>
+        <span class="user-greeting">Hi, {{auth.currentUser()?.name}}</span>
+        <button (click)="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+      </ng-container>
+    </div>
+  </div>
+</nav>

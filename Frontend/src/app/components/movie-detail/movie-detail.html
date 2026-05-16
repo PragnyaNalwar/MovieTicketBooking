@@ -1,0 +1,62 @@
+@if (!loading() && movie()) {
+  <div class="container animate-fade-in">
+    <div class="movie-header">
+      <div class="poster-container">
+        <img [src]="getPosterUrl()" [alt]="movie()!.title">
+      </div>
+      <div class="info-container">
+        <span class="badge">{{movie()!.language}}</span>
+        <h1>{{movie()!.title}}</h1>
+        <p class="description">{{movie()!.description}}</p>
+        
+        <div class="meta-info">
+          <div class="meta-item">
+            <i class="far fa-clock"></i>
+            <div>
+              <label>Duration</label>
+              <p>{{movie()!.durationMinutes}} mins</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="far fa-calendar-alt"></i>
+            <div>
+              <label>Release Date</label>
+              <p>{{movie()!.createdAt | date:'mediumDate'}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="showtimes-section">
+      <h2 class="section-title">Select Showtime</h2>
+      @if (showtimes().length > 0) {
+        <div class="showtimes-grid">
+          @for (show of showtimes(); track show.id) {
+            <div class="show-card glass-panel">
+              <div class="show-info">
+                <p class="hall">{{show.hallName}}</p>
+                <p class="date">{{show.showDate | date:'fullDate'}}</p>
+                <p class="time">{{show.startTime}}</p>
+              </div>
+              <div class="show-action">
+                <p class="price">From ${{show.basePrice}}</p>
+                <a [routerLink]="['/booking', show.id]" class="btn-primary">Select Seats</a>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="no-shows">
+          <p>No showtimes scheduled for this movie yet.</p>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <div class="loader-container">
+    <div class="loader"></div>
+  </div>
+}
